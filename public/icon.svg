@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="appBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <!-- Metallic Gold Gradient -->
+    <linearGradient id="goldMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="25%" stop-color="#f59e0b" />
+      <stop offset="70%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+
+    <!-- Deep Blue / Navy Gradient -->
+    <linearGradient id="navyBand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="60%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <!-- Inner Core Background -->
+    <linearGradient id="innerShieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+
+    <!-- Book Pages Gradient -->
+    <linearGradient id="leftPageGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="rightPageGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+
+    <!-- Emerald Ribbon Gradient for Base Patti -->
+    <linearGradient id="emeraldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="25%" stop-color="#047857" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="75%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+
+    <!-- Ribbon Fold Shading Gradient -->
+    <linearGradient id="ribbonFoldGradIcon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#022c22" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+
+    <!-- Glow Effect Filters -->
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#f59e0b" flood-opacity="0.35" />
+    </filter>
+    <filter id="pattiShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+
+    <!-- Circular Text Paths - Center at (256, 215) -->
+    <!-- Outer Ring - Top Arc (Radius = 170): School Name -->
+    <path id="crestSchoolPath" d="M 86,215 A 170,170 0 0,1 426,215" fill="none" />
+    
+    <!-- Outer Ring - Bottom Arc (Radius = 170): SEMIS CODE -->
+    <path id="crestSemisPath" d="M 86,215 A 170,170 0 0,0 426,215" fill="none" />
+
+    <!-- Inner Medallion - Top Arc (Radius = 115): Arabic Quotation "وَقُل رَّبِّ زِدْنِي عِلْمًا" -->
+    <path id="crestArabicPath" d="M 141,215 A 115,115 0 0,1 371,215" fill="none" />
+
+    <!-- Inner Medallion - Bottom Arc (Radius = 113): "SE&LD GOVT OF SINDH" -->
+    <path id="crestSeldPath" d="M 143,215 A 113,113 0 0,0 369,215" fill="none" />
+
+    <!-- Attached & Curved Base Ribbon Arc for Sindhi Inscription -->
+    <path id="basePattiPath" d="M 72,394 Q 256,439 440,394" fill="none" />
+  </defs>
+
+  <!-- 1. App Icon Squircle Container -->
+  <rect width="512" height="512" rx="108" fill="url(#appBgGrad)" />
+  <rect x="6" y="6" width="500" height="500" rx="102" fill="none" stroke="url(#goldMetallic)" stroke-width="3" opacity="0.6" />
+
+  <!-- 2. Main Circular Crest (Center: 256, 215, Radius: 198) -->
+  <g id="mainRoundCrest">
+    <!-- Outer Gold Border -->
+    <circle cx="256" cy="215" r="198" fill="#ffffff" stroke="url(#goldMetallic)" stroke-width="6.5" filter="url(#goldGlow)" />
+    
+    <!-- Outer Deep Navy Circular Band -->
+    <circle cx="256" cy="215" r="190" fill="url(#navyBand)" stroke="url(#goldMetallic)" stroke-width="2.5" />
+    <circle cx="256" cy="215" r="185" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.65" />
+
+    <!-- Outer Circular Band Texts -->
+    <!-- Top Arc: School Name -->
+    <text font-size="18.5" fill="#f8fafc" font-weight="900" font-family="system-ui, -apple-system, sans-serif" letter-spacing="0.8">
+      <textPath href="#crestSchoolPath" startOffset="50%" text-anchor="middle">
+        GBELS ABDUL GHAFOOR SAMEJO PARO MEHLANI
+      </textPath>
+    </text>
+
+    <!-- Bottom Arc: SEMIS Code -->
+    <text font-size="18" fill="#fbbf24" font-weight="900" font-family="system-ui, -apple-system, sans-serif" letter-spacing="1.5">
+      <textPath href="#crestSemisPath" startOffset="50%" text-anchor="middle">
+        SEMIS CODE: 406011538
+      </textPath>
+    </text>
+
+    <!-- Outer Left & Right Gold Stars at Y=215 -->
+    <g transform="translate(90, 215) scale(2.2)">
+      <polygon points="0,-3 0.9,-0.9 3,-0.9 1.3,0.4 2,2.7 0,1.3 -2,2.7 -1.3,0.4 -3,-0.9 -0.9,-0.9" fill="url(#goldMetallic)" />
+    </g>
+    <g transform="translate(422, 215) scale(2.2)">
+      <polygon points="0,-3 0.9,-0.9 3,-0.9 1.3,0.4 2,2.7 0,1.3 -2,2.7 -1.3,0.4 -3,-0.9 -0.9,-0.9" fill="url(#goldMetallic)" />
+    </g>
+
+    <!-- Middle Separator Ring & Inner Shield Medallion Background -->
+    <circle cx="256" cy="215" r="141" fill="url(#goldMetallic)" stroke="#b45309" stroke-width="2" />
+    <circle cx="256" cy="215" r="136" fill="#1e293b" stroke="#1e3a8a" stroke-width="2" />
+    <circle cx="256" cy="215" r="90" fill="url(#innerShieldGrad)" stroke="url(#goldMetallic)" stroke-width="2.5" />
+
+    <!-- Inner Circular Band (Gole Style) Texts -->
+    <!-- Inner Top Arc: Arabic Quranic Quotation -->
+    <text 
+      font-size="22" 
+      fill="#fef08a" 
+      font-weight="900" 
+      font-family="'Traditional Arabic', 'Scheherazade New', 'Noto Naskh Arabic', Arial, serif"
+    >
+      <textPath href="#crestArabicPath" startOffset="50%" text-anchor="middle">
+        وَقُل رَّبِّ زِدْنِي عِلْمًا
+      </textPath>
+    </text>
+
+    <!-- Inner Bottom Arc: SE&LD Govt Of Sindh -->
+    <text 
+      font-size="16" 
+      fill="#ffffff" 
+      font-weight="900" 
+      font-family="system-ui, -apple-system, sans-serif" 
+      letter-spacing="1"
+    >
+      <textPath href="#crestSeldPath" startOffset="50%" text-anchor="middle">
+        SE&amp;LD GOVT OF SINDH
+      </textPath>
+    </text>
+
+    <!-- Inner Left & Right Gold Separator Dots at Y=215 -->
+    <circle cx="143" cy="215" r="3.6" fill="url(#goldMetallic)" stroke="#92400e" stroke-width="0.8" />
+    <circle cx="369" cy="215" r="3.6" fill="url(#goldMetallic)" stroke="#92400e" stroke-width="0.8" />
+
+    <!-- Core Center Illustration: Upright Golden Star of Knowledge & Open Book -->
+    <!-- Rays of Wisdom -->
+    <g opacity="0.6">
+      <line x1="256" y1="162" x2="256" y2="151" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="243" y1="167" x2="233" y2="159" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+      <line x1="269" y1="167" x2="279" y2="159" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- Strictly Upright Golden Star of Knowledge -->
+    <g transform="translate(256, 172) scale(2.6)">
+      <polygon 
+        points="0,-4.5 1.4,-1.4 4.5,-1.4 2,0.7 3,3.9 0,1.9 -3,3.9 -2,0.7 -4.5,-1.4 -1.4,-1.4" 
+        fill="url(#goldMetallic)" 
+        stroke="#92400e" 
+        stroke-width="0.4" 
+        stroke-linejoin="round" 
+      />
+    </g>
+
+    <!-- Open Book Illustration (Purely Straight & Balanced) -->
+    <g id="openBook">
+      <!-- Left Page -->
+      <path d="M 213,195 C 235,185 256,195 256,213 L 256,246 C 235,233 213,241 213,231 Z" 
+            fill="url(#leftPageGrad)" stroke="#1e3a8a" stroke-width="2.8" stroke-linejoin="round" />
+      
+      <!-- Right Page -->
+      <path d="M 299,195 C 277,185 256,195 256,213 L 256,246 C 277,233 299,241 299,231 Z" 
+            fill="url(#rightPageGrad)" stroke="#1e3a8a" stroke-width="2.8" stroke-linejoin="round" />
+
+      <!-- Center Spine -->
+      <line x1="256" y1="210" x2="256" y2="249" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+
+      <!-- Left Page Text Lines -->
+      <line x1="222" y1="208" x2="248" y2="213" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+      <line x1="222" y1="216" x2="248" y2="221" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+      <line x1="222" y1="224" x2="248" y2="229" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Right Page Text Lines -->
+      <line x1="264" y1="213" x2="290" y2="208" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+      <line x1="264" y1="221" x2="290" y2="216" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+      <line x1="264" y1="229" x2="290" y2="224" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- Symmetrical Golden Laurel Wreath Under the Book -->
+    <g id="laurelWreath" fill="none" stroke="url(#goldMetallic)" stroke-linecap="round">
+      <path d="M 245,268 C 224,270 200,260 194,238" stroke-width="2" />
+      <circle cx="199" cy="251" r="2.6" fill="url(#goldMetallic)" />
+      <circle cx="212" cy="260" r="2.6" fill="url(#goldMetallic)" />
+      <circle cx="226" cy="266" r="2.6" fill="url(#goldMetallic)" />
+
+      <path d="M 267,268 C 288,270 312,260 318,238" stroke-width="2" />
+      <circle cx="313" cy="251" r="2.6" fill="url(#goldMetallic)" />
+      <circle cx="300" cy="260" r="2.6" fill="url(#goldMetallic)" />
+      <circle cx="286" cy="266" r="2.6" fill="url(#goldMetallic)" />
+    </g>
+  </g>
+
+  <!-- 3. ATTACHED & CURVED BOTTOM BASE PATTI (پڙهندي سنڌ ته وڌندي سنڌ) -->
+  <!-- Physically fused and hugging the bottom base of the circular seal -->
+  <g id="bottomBaseRibbonPatti" filter="url(#pattiShadow)">
+    <!-- Drop Shadow behind Ribbon -->
+    <path d="M 62,368 Q 256,412 450,368 L 450,422 Q 256,466 62,422 Z" 
+          fill="#000000" opacity="0.38" />
+
+    <!-- Left Swallowtail Ribbon End -->
+    <g id="leftWing">
+      <path d="M 62,364 L 10,348 L 30,379 L 10,410 L 62,400 Z" 
+            fill="#047857" stroke="url(#goldMetallic)" stroke-width="2" />
+      <!-- Left 3D Fold -->
+      <polygon points="62,364 62,418 36,391" 
+               fill="url(#ribbonFoldGradIcon)" stroke="url(#goldMetallic)" stroke-width="1.8" />
+    </g>
+
+    <!-- Right Swallowtail Ribbon End -->
+    <g id="rightWing">
+      <path d="M 450,364 L 502,348 L 482,379 L 502,410 L 450,400 Z" 
+            fill="#047857" stroke="url(#goldMetallic)" stroke-width="2" />
+      <!-- Right 3D Fold -->
+      <polygon points="450,364 450,418 476,391" 
+               fill="url(#ribbonFoldGradIcon)" stroke="url(#goldMetallic)" stroke-width="1.8" />
+    </g>
+
+    <!-- Main Arched Ribbon Body (Physically overlapping the circular seal at Y=408) -->
+    <path d="M 62,364 Q 256,408 450,364 L 450,418 Q 256,462 62,418 Z" 
+          fill="url(#emeraldRibbonGrad)" stroke="url(#goldMetallic)" stroke-width="3.2" />
+
+    <!-- Inner Gold Filigree Trim Lines following the curve -->
+    <path d="M 70,369 Q 256,413 442,369" fill="none" stroke="#fef08a" stroke-width="1.4" opacity="0.85" />
+    <path d="M 70,413 Q 256,457 442,413" fill="none" stroke="#b45309" stroke-width="1.4" opacity="0.75" />
+
+    <!-- Heraldic Gold Attachment Clasps (Physically locking circle and patti together) -->
+    <!-- Left Clasp -->
+    <g transform="translate(138, 372)">
+      <rect x="-8" y="-12" width="16" height="24" rx="4" fill="url(#goldMetallic)" stroke="#92400e" stroke-width="1.2" />
+      <circle cx="0" cy="0" r="3.5" fill="#ffffff" />
+    </g>
+
+    <!-- Right Clasp -->
+    <g transform="translate(374, 372)">
+      <rect x="-8" y="-12" width="16" height="24" rx="4" fill="url(#goldMetallic)" stroke="#92400e" stroke-width="1.2" />
+      <circle cx="0" cy="0" r="3.5" fill="#ffffff" />
+    </g>
+
+    <!-- Center Crest Anchor Seal (Connecting Circle Rim & Ribbon Apex at Y=408) -->
+    <g transform="translate(256, 408)">
+      <circle cx="0" cy="0" r="8" fill="url(#goldMetallic)" stroke="#92400e" stroke-width="1.5" />
+      <polygon points="0,-5 1.5,-1.5 5,0 1.5,1.5 0,5 -1.5,1.5 -5,0 -1.5,-1.5" fill="#1e3a8a" />
+    </g>
+
+    <!-- Left and Right Decorative Gold Medallion Studs on Ribbon -->
+    <circle cx="88" cy="394" r="3.8" fill="url(#goldMetallic)" stroke="#92400e" stroke-width="0.9" />
+    <circle cx="424" cy="394" r="3.8" fill="url(#goldMetallic)" stroke="#92400e" stroke-width="0.9" />
+
+    <!-- Sindhi Inscription along the Curved Base Ribbon -->
+    <text font-size="24" fill="#fef08a" font-weight="900" font-family="'Noto Sans Arabic', 'Scheherazade New', 'Amiri', 'Traditional Arabic', sans-serif">
+      <textPath href="#basePattiPath" startOffset="50%" text-anchor="middle">
+        پڙهندي سنڌ ته وڌندي سنڌ
+      </textPath>
+    </text>
+  </g>
+</svg>

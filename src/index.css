@@ -1,0 +1,707 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#F1F5F9] text-slate-900 antialiased font-sans selection:bg-blue-500 selection:text-white;
+  }
+}
+
+/* Print specific styles for certificates, progress reports, exam papers, general register, slips */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 3mm;
+  }
+
+  /* Force exact background colors, borders, and images on all elements */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Force maximum sharpness on SVG text paths & geometric elements in print */
+  svg text {
+    text-rendering: geometricPrecision !important;
+    shape-rendering: geometricPrecision !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  .logo-shadow {
+    display: none !important;
+  }
+
+  /* Reset outer application containers so content is not clipped by fixed height or flex scroll */
+  html,
+  body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  #root,
+  #root > div,
+  main {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: block !important;
+    flex: none !important;
+  }
+
+  /* Ensure relative and absolute positioned printable containers maintain coordinate systems */
+  .relative,
+  .printable-page,
+  .printable-area,
+  .landscape-print,
+  [data-printable-container] {
+    position: relative !important;
+  }
+
+  .draggable-overlay-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    pointer-events: none !important;
+    z-index: 50 !important;
+  }
+
+  .draggable-overlay-item {
+    position: absolute !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 60 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .draggable-overlay-item img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Remove overflow clipping on containers during print (except fixed single-page sheets) */
+  div:not(#letterhead-printable-canvas):not(.certificate-print-page):not(.exam-slip-sheet):not(.printable-page),
+  section,
+  article,
+  table,
+  tr,
+  td,
+  th,
+  .overflow-x-auto,
+  .overflow-hidden:not(#letterhead-printable-canvas),
+  .overflow-auto {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  /* Hide navigation, top bars, sidebars, buttons, toolbars in print */
+  .no-print,
+  nav,
+  aside,
+  header:not(.printable-header),
+  .sidebar,
+  .navbar,
+  button:not(.allow-print),
+  .toast,
+  .modal-backdrop,
+  input[type="file"] {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-inline {
+    display: inline-block !important;
+  }
+
+  @page portrait-cert {
+    size: 210mm 297mm;
+    margin: 0mm;
+  }
+
+  /* Certificate Page (Exact style matching preview in portrait print) */
+  .certificate-print-page {
+    page: portrait-cert;
+    position: relative !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    box-shadow: none !important;
+    background-color: #fffdfa !important;
+    overflow: hidden !important;
+  }
+
+  .certificate-print-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Teacher Official Report Page (Exact style matching Certificate in portrait print - Zero Cut-off) */
+  .teacher-report-print-page {
+    page: portrait-cert;
+    position: relative !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 6mm 8mm !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    border: 2px solid #0f172a !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+    overflow: hidden !important;
+  }
+
+  /* Modal print adjustments for Teacher Reports so nothing gets clipped by fixed dialog wrappers */
+  body.printing-teacher-report-doc > #root > *:not(:has(.teacher-report-modal-overlay)),
+  body.printing-teacher-report-doc nav,
+  body.printing-teacher-report-doc header,
+  body.printing-teacher-report-doc aside,
+  body.printing-teacher-report-doc .teachers-view-container,
+  body:has(.teacher-report-modal-overlay) > #root > *:not(:has(.teacher-report-modal-overlay)),
+  body:has(.teacher-report-modal-overlay) nav,
+  body:has(.teacher-report-modal-overlay) header,
+  body:has(.teacher-report-modal-overlay) aside,
+  body:has(.teacher-report-modal-overlay) .teachers-view-container {
+    display: none !important;
+  }
+
+  .teacher-report-modal-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    width: 100% !important;
+    max-height: none !important;
+  }
+  .teacher-report-modal-container {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .teacher-report-modal-preview-col {
+    overflow: visible !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    background: transparent !important;
+  }
+
+  /* Teacher Official Leave Application Page (A4 Single Page Portrait - 100% Zero Cut-off) */
+  .teacher-leave-print-page {
+    page: portrait-cert;
+    position: relative !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 3.5mm 5mm !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    border: 1px solid #0f172a !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: #f7faf7 !important;
+    overflow: hidden !important;
+  }
+
+  /* Modal print adjustments for Teacher Leave Application */
+  body.printing-teacher-leave-doc > #root > *:not(:has(.teacher-leave-modal-overlay)),
+  body.printing-teacher-leave-doc nav,
+  body.printing-teacher-leave-doc header,
+  body.printing-teacher-leave-doc aside,
+  body.printing-teacher-leave-doc .teachers-view-container,
+  body.printing-teacher-leave-doc .leave-view-container,
+  body:has(.teacher-leave-modal-overlay) > #root > *:not(:has(.teacher-leave-modal-overlay)),
+  body:has(.teacher-leave-modal-overlay) nav,
+  body:has(.teacher-leave-modal-overlay) header,
+  body:has(.teacher-leave-modal-overlay) aside,
+  body:has(.teacher-leave-modal-overlay) .teachers-view-container,
+  body:has(.teacher-leave-modal-overlay) .leave-view-container {
+    display: none !important;
+  }
+
+  .teacher-leave-modal-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    width: 100% !important;
+    max-height: none !important;
+  }
+  .teacher-leave-modal-container {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .teacher-leave-modal-preview-col {
+    overflow: visible !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    background: transparent !important;
+  }
+
+  /* School Requirement Estimates Print Layout (Exact A4 Fit, Zero Clipping, High Quality) */
+  .estimate-print-sheet {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    page-break-inside: auto !important;
+    overflow: visible !important;
+  }
+
+  .estimate-print-sheet table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .estimate-print-sheet thead {
+    display: table-header-group !important;
+  }
+
+  .estimate-print-sheet tfoot {
+    display: table-footer-group !important;
+  }
+
+  .estimate-print-sheet tbody tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .estimate-print-sheet th,
+  .estimate-print-sheet td {
+    border-color: #000000 !important;
+    color: #000000 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  body[data-print-orientation="landscape"] .estimate-print-sheet {
+    width: 297mm !important;
+    max-width: 297mm !important;
+  }
+
+  body[data-print-orientation="portrait"] .estimate-print-sheet {
+    width: 210mm !important;
+    max-width: 210mm !important;
+  }
+
+  /* Exam Slip Sheet (2 slips on 1 physical A4 sheet with zero overflow) */
+  .exam-slip-sheet {
+    page: portrait-cert;
+    position: relative !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 3mm 4mm !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .exam-slip-sheet:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .exam-slip-card {
+    position: relative !important;
+    box-sizing: border-box !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  /* Office Letters / Head Master Letterhead Printing - Matches Preview 100% */
+  .office-letters-root {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .office-letters-workspace {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .office-letters-preview-col {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #letterhead-printable-canvas {
+    page: portrait-cert;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: 296mm !important;
+    min-height: 296mm !important;
+    max-height: 296mm !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    transform: none !important;
+  }
+
+  .office-letters-screen-scale-wrapper {
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* Printable Page (Exact A4 Sheet formatting for Certificates, Slips, Marksheets) */
+  .printable-page {
+    page: portrait-cert;
+    position: relative !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    max-width: 210mm !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 8mm !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    box-shadow: none !important;
+    background-color: #fffdfa !important;
+    overflow: hidden !important;
+  }
+
+  .printable-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* General Printable Area - Default full width without portrait 195mm clamp */
+  .printable-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  @page landscape-page {
+    size: A4 landscape;
+    margin: 4mm 4mm 4mm 4mm;
+  }
+
+  /* Landscape print support */
+  .landscape-print,
+  .printable-area-landscape,
+  [data-print-mode="landscape"],
+  body[data-print-orientation="landscape"] .printable-area {
+    page: landscape-page;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Table styling for multi-page tables */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+    font-size: 7.5px !important;
+  }
+
+  tbody {
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Force single-page fit for staff muster roll */
+  .teacher-attendance-print-container {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    max-height: 180mm !important;
+    overflow: hidden !important;
+    font-size: 7px !important;
+  }
+  .teacher-attendance-print-container table {
+    font-size: 6.5px !important;
+  }
+  .teacher-attendance-print-container th,
+  .teacher-attendance-print-container td {
+    padding: 1px 2px !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+
+  td, th {
+    padding: 2px 3px !important;
+    border-color: #334155 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .page-break-before,
+  .break-before-page {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .page-break-after,
+  .break-after-page {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .page-break-inside-avoid,
+  .break-inside-avoid {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .break-after-avoid,
+  .page-break-after-avoid {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .mcq-print-card {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    box-sizing: border-box !important;
+  }
+
+  .mcq-print-grid {
+    orphans: 2;
+    widows: 2;
+  }
+}
+
+/* Custom UI enhancements */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #E2E8F0;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+/* Certificate and Paper Watermark simulation */
+.watermark-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 2.75rem;
+  font-weight: 900;
+  text-align: center;
+  color: rgba(15, 23, 42, 0.05);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  width: 90%;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* OMR bubble styles */
+.omr-bubble {
+  @apply w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center font-bold text-xs cursor-pointer transition-all bg-white text-slate-700 hover:border-blue-500;
+}
+.omr-bubble.filled {
+  @apply bg-slate-900 text-white border-slate-900 shadow-inner;
+}
+.omr-bubble.correct {
+  @apply bg-emerald-600 text-white border-emerald-600;
+}
+.omr-bubble.wrong {
+  @apply bg-rose-600 text-white border-rose-600;
+}
+
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+/* Prevent automatic browser viewport zoom when focusing inputs or adjusting cursor on touch/mobile/tablet devices */
+@media screen and (max-width: 1024px), screen and (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea,
+  .rsw-ce,
+  .rsw-ce *,
+  [contenteditable="true"],
+  [contenteditable="true"] *,
+  .rsw-editor {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+}
+
+/* Always enforce 16px + manipulation touch-action inside HM Office Letter editor so cursor adjustment never zooms */
+.office-letters-root .rsw-editor,
+.office-letters-root .rsw-ce,
+.office-letters-root .rsw-ce p,
+.office-letters-root .rsw-ce div,
+.office-letters-root .rsw-ce span,
+.office-letters-root .rsw-ce li {
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  touch-action: manipulation !important;
+}
+
+.office-letters-root .rsw-ce {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  outline: none !important;
+  padding: 12px 14px !important;
+  min-height: 210px;
+}
+
+.office-letters-root .rsw-toolbar {
+  touch-action: manipulation;
+  flex-wrap: wrap;
+}
+
